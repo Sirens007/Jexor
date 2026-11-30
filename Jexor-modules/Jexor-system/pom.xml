@@ -29,6 +29,11 @@
             <artifactId>Jexor-common-swagger</artifactId>
             <version>${Jexor-common-swagger.version}</version>
         </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
 </project>
