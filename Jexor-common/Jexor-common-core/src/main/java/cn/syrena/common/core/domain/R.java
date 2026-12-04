@@ -1,6 +1,6 @@
 package cn.syrena.common.core.domain;
 
-import cn.syrena.common.core.domain.enums.ResultCode;
+import cn.syrena.common.core.enums.ResultCode;
 import lombok.Data;
 
 @Data

@@ -36,6 +36,7 @@
 
         <Jexor-common-core.version>1.0-SNAPSHOT</Jexor-common-core.version>
         <Jexor-common-swagger.version>1.0-SNAPSHOT</Jexor-common-swagger.version>
+        <Jexor-common-security.version>1.0-SNAPSHOT</Jexor-common-security.version>
         <springdoc-openapi.version>2.2.0</springdoc-openapi.version>
     </properties>
 

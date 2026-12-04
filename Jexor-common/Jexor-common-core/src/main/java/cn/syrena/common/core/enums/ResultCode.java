@@ -1,4 +1,4 @@
-package cn.syrena.common.core.domain.enums;
+package cn.syrena.common.core.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -1,8 +1,7 @@
 package cn.syrena.system.service.impl;
 
 import cn.syrena.common.core.domain.R;
-import cn.syrena.common.core.domain.enums.ResultCode;
-import cn.syrena.system.controller.LoginResult;
+import cn.syrena.common.core.enums.ResultCode;
 import cn.syrena.system.domain.SysUser;
 import cn.syrena.system.mapper.SysUserMapper;
 import cn.syrena.system.service.ISysUserService;
