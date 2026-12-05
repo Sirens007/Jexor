@@ -14,7 +14,7 @@ spring:
       connection-timeout: 30000 # 连接超时时间 ms
 mybatis-plus:
   configuration:
-    # 开发时在控制台打印 SQL
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#    # 开发时在控制台打印 SQL
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     # 将数据库的 user_name 映射为 Java 的 userName
     map-underscore-to-camel-case: true

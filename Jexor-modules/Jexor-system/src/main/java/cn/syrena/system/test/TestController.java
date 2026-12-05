@@ -1,6 +1,7 @@
 package cn.syrena.system.test;
 
 import cn.syrena.system.test.service.ITestService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/test")
+@Slf4j
 public class TestController {
 
     @Autowired
@@ -23,5 +25,13 @@ public class TestController {
     @GetMapping("/add")
     public String add() {
         return testService.add();
+    }
+
+    @GetMapping("/log")
+    public String log() {
+        System.out.println("我是system服务");
+        log.info("我是system服务info日志");
+        log.error("我是system服务error日志");
+        return "我是system服务";
     }
 }
