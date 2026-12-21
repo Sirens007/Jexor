@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: jexor-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        username: nacos
+        password: "${NACOS_PASSWORD}"
+        namespace: "ebfaadff-f0ca-41d6-a04d-f2cea549ca5b"
+      config:
+        server-addr: 127.0.0.1:8848
+        username: nacos
+        password: "${NACOS_PASSWORD}"
+        namespace: "ebfaadff-f0ca-41d6-a04d-f2cea549ca5b"
+        group: DEFAULT_GROUP
+        file-extension: yaml

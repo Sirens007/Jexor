@@ -22,6 +22,7 @@
     <modules>
         <module>Jexor-modules</module>
         <module>Jexor-common</module>
+        <module>Jexor-gateway</module>
     </modules>
 
     <properties>
