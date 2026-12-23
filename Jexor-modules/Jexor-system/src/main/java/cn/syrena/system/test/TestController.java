@@ -1,5 +1,7 @@
 package cn.syrena.system.test;
 
+import cn.syrena.common.redis.service.RedisService;
+import cn.syrena.system.domain.SysUser;
 import cn.syrena.system.test.service.ITestService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +18,8 @@ public class TestController {
 
     @Autowired
     private ITestService testService;
+    @Autowired
+    private RedisService redisService;
 
     @GetMapping("/list")
     public List<?> list() {
@@ -25,6 +29,16 @@ public class TestController {
     @GetMapping("/add")
     public String add() {
         return testService.add();
+    }
+
+    @GetMapping("/redisAddAndGet")
+    public String redisAddAndGet() {
+        SysUser sysUser = new SysUser();
+        sysUser.setUserAccount("redisTest");
+        redisService.setCacheObject("u", sysUser);
+
+        SysUser user = redisService.getCacheObject("u", SysUser.class);
+        return user.toString();
     }
 
     @GetMapping("/log")

@@ -15,6 +15,7 @@
         <module>Jexor-common-core</module>
         <module>Jexor-common-swagger</module>
         <module>Jexor-common-security</module>
+        <module>Jexor-common-redis</module>
     </modules>
 
     <properties>

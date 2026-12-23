@@ -30,6 +30,11 @@
             <version>${Jexor-common-swagger.version}</version>
         </dependency>
         <dependency>
+            <groupId>cn.syrena.Jexor</groupId>
+            <artifactId>Jexor-common-redis</artifactId>
+            <version>${Jexor-common-redis.version}</version>
+        </dependency>
+        <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <scope>test</scope>
