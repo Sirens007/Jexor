@@ -2,22 +2,36 @@ package cn.syrena.system.service.impl;
 
 import cn.syrena.common.core.domain.R;
 import cn.syrena.common.core.enums.ResultCode;
+import cn.syrena.common.redis.service.RedisService;
+import cn.syrena.common.security.utils.JwtUtils;
 import cn.syrena.system.domain.SysUser;
 import cn.syrena.system.mapper.SysUserMapper;
 import cn.syrena.system.service.ISysUserService;
 import cn.syrena.system.utils.BCryptUtils;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Service
+@RefreshScope
 public class SysUserServiceImpl implements ISysUserService {
 
     @Autowired
     private SysUserMapper sysUserMapper;
 
+    @Autowired
+    private RedisService redisService;
+
+    @Value("${jwt.secret}")
+    private String secret;
+
     @Override
-    public R<Void> login(String userAccount, String password) {
+    public R<String> login(String userAccount, String password) {
         // 在数据库中匹配账号密码
         // select password from tb_sys_user where user_acount = #{userAccount}
         SysUser sysUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
@@ -31,7 +45,14 @@ public class SysUserServiceImpl implements ISysUserService {
 
         // 判断密码匹配
         if (BCryptUtils.matchesPassword(password, sysUser.getPassword())) {
-            return R.ok();
+            // jwt生成token
+            Map<String, Object> claims = new HashMap<>();
+            claims.put("userId", sysUser.getUserId());
+            String token = JwtUtils.createToken(claims, secret);
+            // 第三方机制中存储敏感信息 redis
+            // TODO 存储的哪些信息、怎样的数据结构、过期时间多长
+
+            return R.ok(token);
         }
 
         // 返回错误信息（密码不匹配，但不能让用户知道用户名存在）
