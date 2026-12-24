@@ -25,7 +25,7 @@ public class SysUserController {
     @Operation(summary = "管理员登录", description = "根据账号密码进行管理员登录")
     @ApiResponse(responseCode = "1000", description = "操作成功")
     @ApiResponse(responseCode = "2000", description = "服务繁忙请稍后重试")
-    public R<Void> login(@RequestBody LoginDTO loginDTO) {
+    public R<String> login(@RequestBody LoginDTO loginDTO) {
         return iSysUserService.login(loginDTO.getUserAccount(), loginDTO.getPassword());
     }
 

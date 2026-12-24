@@ -1,4 +1,4 @@
-package cn.syrena.common.security;
+package cn.syrena.common.security.handler;
 
 import cn.syrena.common.core.domain.R;
 import cn.syrena.common.core.enums.ResultCode;

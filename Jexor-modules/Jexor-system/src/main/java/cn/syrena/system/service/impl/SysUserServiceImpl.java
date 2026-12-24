@@ -2,8 +2,9 @@ package cn.syrena.system.service.impl;
 
 import cn.syrena.common.core.domain.R;
 import cn.syrena.common.core.enums.ResultCode;
+import cn.syrena.common.core.enums.UserIdentity;
 import cn.syrena.common.redis.service.RedisService;
-import cn.syrena.common.security.utils.JwtUtils;
+import cn.syrena.common.security.service.TokenService;
 import cn.syrena.system.domain.SysUser;
 import cn.syrena.system.mapper.SysUserMapper;
 import cn.syrena.system.service.ISysUserService;
@@ -14,9 +15,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @Service
 @RefreshScope
 public class SysUserServiceImpl implements ISysUserService {
@@ -25,7 +23,7 @@ public class SysUserServiceImpl implements ISysUserService {
     private SysUserMapper sysUserMapper;
 
     @Autowired
-    private RedisService redisService;
+    private TokenService tokenService;
 
     @Value("${jwt.secret}")
     private String secret;
@@ -35,7 +33,7 @@ public class SysUserServiceImpl implements ISysUserService {
         // 在数据库中匹配账号密码
         // select password from tb_sys_user where user_acount = #{userAccount}
         SysUser sysUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
-                .select(SysUser::getPassword)
+                .select(SysUser::getUserId, SysUser::getPassword)
                 .eq(SysUser::getUserAccount, userAccount));
 
         // 判断用户是否存在
@@ -45,14 +43,7 @@ public class SysUserServiceImpl implements ISysUserService {
 
         // 判断密码匹配
         if (BCryptUtils.matchesPassword(password, sysUser.getPassword())) {
-            // jwt生成token
-            Map<String, Object> claims = new HashMap<>();
-            claims.put("userId", sysUser.getUserId());
-            String token = JwtUtils.createToken(claims, secret);
-            // 第三方机制中存储敏感信息 redis
-            // TODO 存储的哪些信息、怎样的数据结构、过期时间多长
-
-            return R.ok(token);
+            return R.ok(tokenService.createToken(sysUser.getUserId(), secret, UserIdentity.ADMIN.getValue()));
         }
 
         // 返回错误信息（密码不匹配，但不能让用户知道用户名存在）

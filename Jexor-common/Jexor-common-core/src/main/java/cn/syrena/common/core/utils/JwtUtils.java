@@ -1,5 +1,6 @@
-package cn.syrena.common.security.utils;
+package cn.syrena.common.core.utils;
 
+import cn.syrena.common.core.constants.JwtConstants;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -40,4 +41,19 @@ public class JwtUtils {
     // 1. 用户登录成功之后，调用createToken生成令牌
     // 2. 后续请求，在调用具体的接口之前，都先通过token进行身份认证
     // 3. 用户使用系统的过程中要进行实时的延长过期时间
+
+    public static String getUserKey(Claims claims) {
+        return toStr(claims.get(JwtConstants.LOGIN_USER_KEY));
+    }
+
+    public static String getUserId(Claims claims) {
+        return toStr(claims.get(JwtConstants.LOGIN_USER_ID));
+    }
+
+    private static String toStr(Object value) {
+        if (value == null) {
+            return "";
+        }
+        return value.toString();
+    }
 }
