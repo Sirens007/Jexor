@@ -2,9 +2,11 @@ package cn.syrena.system.test;
 
 import cn.syrena.common.redis.service.RedisService;
 import cn.syrena.system.domain.SysUser;
+import cn.syrena.system.test.domain.ValidationDTO;
 import cn.syrena.system.test.service.ITestService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -47,5 +49,10 @@ public class TestController {
         log.info("我是system服务info日志");
         log.error("我是system服务error日志");
         return "我是system服务";
+    }
+
+    @GetMapping("/validation")
+    public String validation(@Validated ValidationDTO validationDTO) {
+        return "参数测试";
     }
 }
