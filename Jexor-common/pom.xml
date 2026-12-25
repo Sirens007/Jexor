@@ -16,6 +16,7 @@
         <module>Jexor-common-swagger</module>
         <module>Jexor-common-security</module>
         <module>Jexor-common-redis</module>
+        <module>Jexor-common-mybatis</module>
     </modules>
 
     <properties>

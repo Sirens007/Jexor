@@ -2,6 +2,7 @@ package cn.syrena.common.security.handler;
 
 import cn.syrena.common.core.domain.R;
 import cn.syrena.common.core.enums.ResultCode;
+import cn.syrena.common.security.exception.ServiceExpcetion;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -45,5 +46,16 @@ public class GlobalExceptionHandler {
         String requestURI = request.getRequestURI();
          log.error("请求地址'{}',发生异常.", requestURI, e);
         return R.fail(ResultCode.ERROR);
+    }
+
+    /**
+     *  业务异常
+     */
+    @ExceptionHandler(ServiceExpcetion.class)
+    public R<?> handleServiceExpcetion(ServiceExpcetion e, HttpServletRequest request) {
+        String requestURI = request.getRequestURI();
+        ResultCode resultCode = e.getResultCode();
+        log.error("请求地址'{}',发生业务异常: {}", requestURI, resultCode.getMsg(), e);
+        return R.fail(resultCode);
     }
 }

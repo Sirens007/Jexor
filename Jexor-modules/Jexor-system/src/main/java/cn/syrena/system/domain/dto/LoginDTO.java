@@ -1,4 +1,4 @@
-package cn.syrena.system.domain;
+package cn.syrena.system.domain.dto;
 
 import lombok.Data;
 

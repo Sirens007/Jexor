@@ -38,6 +38,12 @@
             <artifactId>Jexor-common-security</artifactId>
             <version>${Jexor-common-security.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>cn.syrena.Jexor</groupId>
+            <artifactId>Jexor-common-mybatis</artifactId>
+            <version>${Jexor-common-mybatis.version}</version>
+        </dependency>
     </dependencies>
 
 </project>

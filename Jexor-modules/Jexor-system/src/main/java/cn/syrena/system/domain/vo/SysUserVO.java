@@ -1,4 +1,4 @@
-package cn.syrena.system.domain;
+package cn.syrena.system.domain.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

@@ -1,11 +1,13 @@
 package cn.syrena.system.service.impl;
 
+import cn.hutool.core.collection.CollectionUtil;
 import cn.syrena.common.core.domain.R;
 import cn.syrena.common.core.enums.ResultCode;
 import cn.syrena.common.core.enums.UserIdentity;
-import cn.syrena.common.redis.service.RedisService;
+import cn.syrena.common.security.exception.ServiceExpcetion;
 import cn.syrena.common.security.service.TokenService;
 import cn.syrena.system.domain.SysUser;
+import cn.syrena.system.domain.dto.SysUserSaveDTO;
 import cn.syrena.system.mapper.SysUserMapper;
 import cn.syrena.system.service.ISysUserService;
 import cn.syrena.system.utils.BCryptUtils;
@@ -14,6 +16,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RefreshScope
@@ -48,5 +52,20 @@ public class SysUserServiceImpl implements ISysUserService {
 
         // 返回错误信息（密码不匹配，但不能让用户知道用户名存在）
         return R.fail(ResultCode.FAILED_LOGIN);
+    }
+
+    @Override
+    public int add(SysUserSaveDTO sysUserSaveDTO) {
+        List<SysUser> sysUserList = sysUserMapper.selectList(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getUserAccount, sysUserSaveDTO.getUserAccount()));
+        // 按理里面因为为空，以为不会添加存在的用户
+        if (CollectionUtil.isNotEmpty(sysUserList)) {
+            throw new ServiceExpcetion(ResultCode.FAILED_USER_EXISTS);
+        }
+        // 将DTO转为实体
+        SysUser sysUser = new SysUser();
+        sysUser.setUserAccount(sysUserSaveDTO.getUserAccount());
+        sysUser.setPassword(BCryptUtils.encryptPassword(sysUserSaveDTO.getUserPassword()));
+        return sysUserMapper.insert(sysUser);
     }
 }
