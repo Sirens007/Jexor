@@ -28,6 +28,18 @@
   </div>
 </template>
 
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { loginService } from '@/apis/suser'
+const userAccount = ref('')
+const password = ref('')
+
+function loginFun() {
+  loginService(userAccount.value, password.value)
+}
+
+
+</script>
 
 <style lang="scss" scoped>
 .login-page {
