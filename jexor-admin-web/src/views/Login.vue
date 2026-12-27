@@ -40,7 +40,6 @@ const password = ref('')
 async function loginFun() {
 try {
     const loginResult = await loginService(userAccount.value, password.value)
-    console.log("loginResult:", loginResult)
     router.push("/oj/layout")
     setToken(loginResult.data)
   } catch (error) {
