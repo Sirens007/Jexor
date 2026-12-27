@@ -1,7 +1,9 @@
 package cn.syrena.system.controller;
 
+import cn.syrena.common.core.constants.HttpConstants;
 import cn.syrena.common.core.controller.BaseController;
 import cn.syrena.common.core.domain.R;
+import cn.syrena.common.core.domain.vo.LoginUserVO;
 import cn.syrena.system.domain.dto.LoginDTO;
 import cn.syrena.system.domain.dto.SysUserSaveDTO;
 import cn.syrena.system.domain.vo.SysUserVO;
@@ -28,6 +30,12 @@ public class SysUserController extends BaseController {
     @ApiResponse(responseCode = "2000", description = "服务繁忙请稍后重试")
     public R<String> login(@RequestBody LoginDTO loginDTO) {
         return iSysUserService.login(loginDTO.getUserAccount(), loginDTO.getPassword());
+    }
+
+    // 接口地址：/system/sysUser/info
+    @GetMapping("/info")
+    public R<LoginUserVO> info(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+        return iSysUserService.info(token);
     }
 
     // 管理员的增删改查

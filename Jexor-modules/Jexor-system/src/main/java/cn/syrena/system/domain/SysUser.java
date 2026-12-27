@@ -13,6 +13,7 @@ public class SysUser extends BaseEntity {
     @TableId(type = IdType.ASSIGN_ID)
     private Long userId;    // 此处主键不使用自增
     private String userAccount;
+    private String nickName;
     private String password;
 
 }

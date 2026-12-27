@@ -1,7 +1,9 @@
 package cn.syrena.system.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.syrena.common.core.domain.LoginUser;
 import cn.syrena.common.core.domain.R;
+import cn.syrena.common.core.domain.vo.LoginUserVO;
 import cn.syrena.common.core.enums.ResultCode;
 import cn.syrena.common.core.enums.UserIdentity;
 import cn.syrena.common.security.exception.ServiceExpcetion;
@@ -37,7 +39,7 @@ public class SysUserServiceImpl implements ISysUserService {
         // 在数据库中匹配账号密码
         // select password from tb_sys_user where user_acount = #{userAccount}
         SysUser sysUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
-                .select(SysUser::getUserId, SysUser::getPassword)
+                .select(SysUser::getUserId,SysUser::getNickName, SysUser::getPassword)
                 .eq(SysUser::getUserAccount, userAccount));
 
         // 判断用户是否存在
@@ -47,7 +49,10 @@ public class SysUserServiceImpl implements ISysUserService {
 
         // 判断密码匹配
         if (BCryptUtils.matchesPassword(password, sysUser.getPassword())) {
-            return R.ok(tokenService.createToken(sysUser.getUserId(), secret, UserIdentity.ADMIN.getValue()));
+            return R.ok(tokenService.createToken(sysUser.getUserId(),
+                    secret,
+                    UserIdentity.ADMIN.getValue(),
+                    sysUser.getNickName()));
         }
 
         // 返回错误信息（密码不匹配，但不能让用户知道用户名存在）
@@ -67,5 +72,16 @@ public class SysUserServiceImpl implements ISysUserService {
         sysUser.setUserAccount(sysUserSaveDTO.getUserAccount());
         sysUser.setPassword(BCryptUtils.encryptPassword(sysUserSaveDTO.getUserPassword()));
         return sysUserMapper.insert(sysUser);
+    }
+
+    @Override
+    public R<LoginUserVO> info(String token) {
+        LoginUser loginUser = tokenService.getLoginUser(token, secret);
+        if (loginUser == null) {
+            return R.fail();
+        }
+        LoginUserVO loginUserVO = new LoginUserVO();
+        loginUserVO.setNickName(loginUser.getNickName());
+        return R.ok(loginUserVO);
     }
 }

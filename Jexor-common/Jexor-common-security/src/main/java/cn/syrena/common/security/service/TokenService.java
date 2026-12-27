@@ -23,7 +23,7 @@ public class TokenService {
     @Autowired
     private RedisService redisService;
 
-    public String createToken(Long userId, String secret, Integer identity) {
+    public String createToken(Long userId, String secret, Integer identity, String nickName) {
         // jwt生成token
         Map<String, Object> claims = new HashMap<>();
         String userKey = UUID.fastUUID().toString();
@@ -36,6 +36,7 @@ public class TokenService {
         String tokenKey = getTokenKey(userKey);
         LoginUser loginUser = new LoginUser();
         loginUser.setIdentity(identity);
+        loginUser.setNickName(nickName);
         redisService.setCacheObject(tokenKey, loginUser, CacheConstants.EXP, TimeUnit.MINUTES);
 
         return token;
@@ -44,24 +45,10 @@ public class TokenService {
     // 该方法在认证之后，在请求到达controller之前，在拦截器调用
     // 延长token有效时间，即延长redis中敏感信息的有效时间
     public void extendToken(String token, String secret) {
-        // 提前声明变量
-        Claims claims;
-
-        try {
-            // 获取令牌中信息，解析 payload 中的信息
-            claims = JwtUtils.parseToken(token, secret);
-
-            if (claims == null) {
-                log.error("解析token:{}, 出现异常", token);
-                return;
-            }
-        } catch (Exception e) {
-            log.error("解析token:{}, 出现异常", token, e);
+        String userKey = getUserKey(token, secret);
+        if (userKey == null) {
             return;
         }
-
-        // 获取 JWT 中的 key
-        String userKey = JwtUtils.getUserKey(claims);
         String tokenKey = getTokenKey(userKey);
 
         //
@@ -69,6 +56,33 @@ public class TokenService {
         if (expire != null && expire < CacheConstants.REFRESH_TIME) {
             redisService.expire(tokenKey, CacheConstants.EXP, TimeUnit.MINUTES);
         }
+    }
+
+    private String getUserKey(String token, String secret) {
+        // 提前声明对象
+        Claims claims;
+        try {
+            // 获取令牌中信息，解析 payload 中的信息
+            claims = JwtUtils.parseToken(token, secret);
+
+            if (claims == null) {
+                log.error("解析token:{}, 出现异常", token);
+                return null;
+            }
+        } catch (Exception e) {
+            log.error("解析token:{}, 出现异常", token, e);
+            return null;
+        }
+
+        return JwtUtils.getUserKey(claims);
+    }
+
+    public LoginUser getLoginUser(String token, String secret) {
+        String userKey = getUserKey(token, secret);
+        if (userKey == null) {
+            return null;
+        }
+        return redisService.getCacheObject(getTokenKey(userKey), LoginUser.class);
     }
 
     private String getTokenKey(String userKey) {
