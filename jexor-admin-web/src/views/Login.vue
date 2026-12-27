@@ -31,11 +31,21 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { loginService } from '@/apis/suser'
+import { setToken } from '@/utils/cookie'
+import router from '@/router'
+
 const userAccount = ref('')
 const password = ref('')
 
-function loginFun() {
-  loginService(userAccount.value, password.value)
+async function loginFun() {
+try {
+    const loginResult = await loginService(userAccount.value, password.value)
+    console.log("loginResult:", loginResult)
+    router.push("/oj/layout")
+    setToken(loginResult.data)
+  } catch (error) {
+    console.log("error:", error)
+  }
 }
 
 

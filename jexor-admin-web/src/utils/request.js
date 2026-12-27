@@ -7,4 +7,23 @@ const service = axios.create({
     timeout: 5000,
 })
 
+//请求拦截器
+service.interceptors.response.use(
+    (res) => {
+        // 未设置状态码则默认成功状态
+        const code = res.data.code;
+        const msg = res.data.msg;
+
+        if (code !== 1000) {
+            ElMessage.error(msg);
+            return Promise.reject(new Error(msg));
+        } else {
+            return Promise.resolve(res.data);
+        }
+    },
+    (error) => {
+        return Promise.reject(error);
+    }
+);
+
 export default service
