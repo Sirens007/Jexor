@@ -32,8 +32,27 @@ public class SysUserController extends BaseController {
         return iSysUserService.login(loginDTO.getUserAccount(), loginDTO.getPassword());
     }
 
+    // 接口地址：/system/sysUser/logout
+    @DeleteMapping("/logout")
+    public R<Void> logout(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+        return toR(iSysUserService.logout(token));
+    }
+
     // 接口地址：/system/sysUser/info
     @GetMapping("/info")
+    @Operation(summary = "当前管理员信息", description = "根据登录令牌查询当前管理员的昵称")
+    @Parameters(value = {
+            @Parameter(
+                    name = HttpConstants.AUTHENTICATION,
+                    in = ParameterIn.HEADER,
+                    description = "管理员登录令牌，格式为 Bearer <token>",
+                    required = true
+            )
+    })
+    @ApiResponse(
+            responseCode = "200",
+            description = "业务码 1000 表示查询成功，data.nickName 为管理员昵称；业务码 2000 表示查询失败"
+    )
     public R<LoginUserVO> info(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
         return iSysUserService.info(token);
     }

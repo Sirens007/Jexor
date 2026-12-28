@@ -61,20 +61,16 @@ public class SysUserServiceImpl implements ISysUserService {
         return R.fail(ResultCode.FAILED_LOGIN);
     }
 
+
     @Override
-    public int add(SysUserSaveDTO sysUserSaveDTO) {
-        List<SysUser> sysUserList = sysUserMapper.selectList(new LambdaQueryWrapper<SysUser>()
-                .eq(SysUser::getUserAccount, sysUserSaveDTO.getUserAccount()));
-        // 按理里面因为为空，以为不会添加存在的用户
-        if (CollectionUtil.isNotEmpty(sysUserList)) {
-            throw new ServiceExpcetion(ResultCode.FAILED_USER_EXISTS);
+    public boolean logout(String token) {
+        // 去除token的Bearer前缀
+        if (StrUtil.isNotEmpty(token) && token.startsWith(HttpConstants.PREFIX)) {
+            token = token.replaceFirst(HttpConstants.PREFIX, StrUtil.EMPTY);
         }
-        // 将DTO转为实体
-        SysUser sysUser = new SysUser();
-        sysUser.setUserAccount(sysUserSaveDTO.getUserAccount());
-        sysUser.setPassword(BCryptUtils.encryptPassword(sysUserSaveDTO.getUserPassword()));
-        return sysUserMapper.insert(sysUser);
+        return tokenService.deleteLoginUser(token, secret);
     }
+
 
     @Override
     public R<LoginUserVO> info(String token) {
@@ -89,5 +85,20 @@ public class SysUserServiceImpl implements ISysUserService {
         LoginUserVO loginUserVO = new LoginUserVO();
         loginUserVO.setNickName(loginUser.getNickName());
         return R.ok(loginUserVO);
+    }
+
+    @Override
+    public int add(SysUserSaveDTO sysUserSaveDTO) {
+        List<SysUser> sysUserList = sysUserMapper.selectList(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getUserAccount, sysUserSaveDTO.getUserAccount()));
+        // 按理里面因为为空，以为不会添加存在的用户
+        if (CollectionUtil.isNotEmpty(sysUserList)) {
+            throw new ServiceExpcetion(ResultCode.FAILED_USER_EXISTS);
+        }
+        // 将DTO转为实体
+        SysUser sysUser = new SysUser();
+        sysUser.setUserAccount(sysUserSaveDTO.getUserAccount());
+        sysUser.setPassword(BCryptUtils.encryptPassword(sysUserSaveDTO.getUserPassword()));
+        return sysUserMapper.insert(sysUser);
     }
 }

@@ -7,7 +7,9 @@ import cn.syrena.system.domain.dto.SysUserSaveDTO;
 public interface ISysUserService {
     R<String> login(String userAccount, String password);
 
-    int add(SysUserSaveDTO sysUserSaveDTO);
+    boolean logout(String token);
 
     R<LoginUserVO> info(String token);
+
+    int add(SysUserSaveDTO sysUserSaveDTO);
 }
