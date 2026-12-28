@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { getToken } from '@/utils/cookie'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -35,6 +36,24 @@ const router = createRouter({
       ]
     }
   ],
+})
+
+// 全局前置守卫
+router.beforeEach((to, from, next) => {
+  if (getToken()) {  //已经登陆过
+    /* has token*/
+    if (to.path === '/oj/login') {
+      next({ path: '/oj/layout/question' })
+    } else {
+      next()
+    }
+  } else {
+    if (to.path !== '/oj/login') {
+      next({path:'/oj/login'})
+    } else {
+      next()
+    }
+  }
 })
 
 export default router

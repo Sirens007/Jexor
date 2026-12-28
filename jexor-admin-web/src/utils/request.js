@@ -1,5 +1,6 @@
 import axios from 'axios'
-import { getToken } from '@/utils/cookie'
+import { getToken, removeToken } from '@/utils/cookie'
+import router from '@/router'
 
 //不同的功能，通过axios请求的是不同接口的地址
 //127.0.0.1:19090
@@ -29,11 +30,16 @@ service.interceptors.response.use(
         const code = res.data.code;
         const msg = res.data.msg;
 
-        if (code !== 1000) {
-            ElMessage.error(msg);
-            return Promise.reject(new Error(msg));
+        if (code === 3001) {
+        ElMessage.error(msg);
+        removeToken()
+        router.push('/oj/login')
+        return Promise.reject(new Error(msg));
+        } else if (code !== 1000) {
+        ElMessage.error(msg);
+        return Promise.reject(new Error(msg));
         } else {
-            return Promise.resolve(res.data);
+        return Promise.resolve(res.data);
         }
     },
     (error) => {
