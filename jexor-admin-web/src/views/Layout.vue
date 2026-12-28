@@ -59,7 +59,9 @@ import {
   SwitchButton
 } from '@element-plus/icons-vue'
 import { reactive } from 'vue'
-import { getUserInfoService } from '@/apis/suser'
+import router from '@/router'
+import { getUserInfoService, logoutService } from '@/apis/suser'
+import { removeToken } from '@/utils/cookie'
 
 const loginUser = reactive({
   nickName: ''
@@ -70,6 +72,22 @@ async function getUserInfo() {
   loginUser.nickName = userInfo.data.nickName
 }
 getUserInfo()
+
+
+async function logout() {
+  await ElMessageBox.confirm(
+    '确认退出',  
+    '温馨提示',
+    {
+      confirmButtonText: '确认',
+      cancelButtonText: '取消',
+      type: 'warning',
+    }
+  )
+  await logoutService()
+  removeToken()
+  router.push("/oj/login")
+}
 
 </script>
 
