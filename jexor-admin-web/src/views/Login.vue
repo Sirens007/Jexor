@@ -50,6 +50,8 @@ try {
 
 </script>
 
+
+
 <style lang="scss" scoped>
 .login-page {
   width: 100vw;
@@ -59,6 +61,9 @@ try {
 
   .login-box {
     overflow: hidden;
+
+    // 登录框入场动画
+    animation: login-enter 0.6s ease-out both;
 
     .logo-box {
       display: flex;
@@ -93,8 +98,8 @@ try {
 
     :deep(.form-box) {
       .submit-box {
-        margin-top: 90px;
-        width: 456px;
+        margin-top: 42px;
+        width: 100%;
         height: 48px;
         background: #32C5FF;
         border-radius: 8px;
@@ -107,17 +112,42 @@ try {
         font-size: 16px;
         color: #FFFFFF;
         letter-spacing: 1px;
+
+        // 按钮过渡效果
+        transition: all 0.2s ease;
+
+        // 鼠标悬停
+        &:hover {
+          background: #20B5F0;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(50, 197, 255, 0.3);
+        }
+
+        // 鼠标点击
+        &:active {
+          transform: scale(0.97);
+          box-shadow: none;
+        }
       }
 
       .form-item {
         display: flex;
         align-items: center;
-        width: 456px;
+        width: 100%;
         height: 48px;
         background: #F8F8F8;
         border-radius: 8px;
-        margin-bottom: 30px;
+        margin-bottom: 22px;
         position: relative;
+
+        // 输入框过渡效果
+        transition: all 0.25s ease;
+
+        // 输入框聚焦
+        &:focus-within {
+          background: #FFFFFF;
+          box-shadow: 0 0 0 2px rgba(50, 197, 255, 0.3);
+        }
 
         .code-btn-box {
           position: absolute;
@@ -159,7 +189,9 @@ try {
         }
 
         .el-input {
-          width: 380px;
+          flex: 1;
+          min-width: 0;
+          width: 0;
           font-family: PingFangSC, PingFang SC;
           font-weight: 400;
           font-size: 16px;
@@ -170,7 +202,7 @@ try {
           border: none;
           box-shadow: none;
           background: transparent;
-          width: 230px;
+          width: 100%;
           padding-left: 0;
         }
 
@@ -182,8 +214,10 @@ try {
       }
     }
 
-    width:456px;
-    height:404px;
+    // 登录框尺寸调整
+    width: 520px;
+    min-height: 370px;
+    box-sizing: border-box;
     background: #FFFFFF;
     box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
@@ -193,8 +227,7 @@ try {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 2;
-    padding: 0 72px;
-    padding-top: 50px;
+    padding: 40px 48px;
   }
 
   &::after {
@@ -240,6 +273,19 @@ try {
       top: 8.2%;
       left: 58.2%;
     }
+  }
+}
+
+// 登录框淡入上浮动画
+@keyframes login-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 20px));
+  }
+
+  to {
+    opacity: 0.9;
+    transform: translate(-50%, -50%);
   }
 }
 </style>
