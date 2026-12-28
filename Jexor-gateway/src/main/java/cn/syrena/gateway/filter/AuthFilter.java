@@ -171,12 +171,9 @@ public class AuthFilter implements GlobalFilter, Ordered {
         String token = request.getHeaders()
                 .getFirst(HttpConstants.AUTHENTICATION);
 
-        // 如果前端设置了令牌前缀，则裁剪掉前缀
-        if (StrUtil.isNotEmpty(token) &&
-                token.startsWith(HttpConstants.PREFIX)) {
-
-            token = token.replaceFirst(
-                    HttpConstants.PREFIX, StrUtil.EMPTY);
+        // 如果前端设置了令牌前缀，则裁剪掉前缀(裁剪Bearer)
+        if (StrUtil.isNotEmpty(token) && token.startsWith(HttpConstants.PREFIX)) {
+            token = token.replaceFirst(HttpConstants.PREFIX, StrUtil.EMPTY);
         }
 
         return token;

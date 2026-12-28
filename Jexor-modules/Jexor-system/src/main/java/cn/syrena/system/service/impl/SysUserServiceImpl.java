@@ -1,6 +1,8 @@
 package cn.syrena.system.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.StrUtil;
+import cn.syrena.common.core.constants.HttpConstants;
 import cn.syrena.common.core.domain.LoginUser;
 import cn.syrena.common.core.domain.R;
 import cn.syrena.common.core.domain.vo.LoginUserVO;
@@ -76,6 +78,10 @@ public class SysUserServiceImpl implements ISysUserService {
 
     @Override
     public R<LoginUserVO> info(String token) {
+        // 去除token的Bearer前缀
+        if (StrUtil.isNotEmpty(token) && token.startsWith(HttpConstants.PREFIX)) {
+            token = token.replaceFirst(HttpConstants.PREFIX, StrUtil.EMPTY);
+        }
         LoginUser loginUser = tokenService.getLoginUser(token, secret);
         if (loginUser == null) {
             return R.fail();

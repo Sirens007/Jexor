@@ -4,7 +4,7 @@
       <el-dropdown>
         <span class="el-dropdown__box">
           <div>
-            <strong>当前用户：</strong>管理员
+            <strong>当前用户：</strong> {{ loginUser.nickName }}
           </div>
           <el-icon>
             <ArrowDownBold />
@@ -58,6 +58,18 @@ import {
   Lock,
   SwitchButton
 } from '@element-plus/icons-vue'
+import { reactive } from 'vue'
+import { getUserInfoService } from '@/apis/suser'
+
+const loginUser = reactive({
+  nickName: ''
+})
+
+async function getUserInfo() {
+  const userInfo = await getUserInfoService()
+  loginUser.nickName = userInfo.data.nickName
+}
+getUserInfo()
 
 </script>
 

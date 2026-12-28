@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getToken } from '@/utils/cookie'
 
 //不同的功能，通过axios请求的是不同接口的地址
 //127.0.0.1:19090
@@ -8,6 +9,20 @@ const service = axios.create({
 })
 
 //请求拦截器
+service.interceptors.request.use(
+  (config) => {
+    if (getToken()) {
+      config.headers["Authorization"] = "Bearer " + getToken();
+    }
+    return config;
+  },
+  (error) => {
+    console.log(error)
+    Promise.reject(error);
+  }
+);
+
+//响应拦截器
 service.interceptors.response.use(
     (res) => {
         // 未设置状态码则默认成功状态
