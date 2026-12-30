@@ -1,4 +1,4 @@
-package cn.syrena.system.domain;
+package cn.syrena.system.domain.sysuser;
 
 import cn.syrena.common.core.domain.BaseEntity;
 import com.baomidou.mybatisplus.annotation.IdType;

@@ -1,14 +1,13 @@
-package cn.syrena.system.domain.vo;
+package cn.syrena.system.domain.sysuser.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-
 @Data
-public class SysUserVO {
+public class SysUserSaveDTO {
 
     @Schema(description = "用户账号")
     private String userAccount;
-    @Schema(description = "用户昵称")
-    private String nick;
+    @Schema(description = "用户密码")
+    private String userPassword;
 }

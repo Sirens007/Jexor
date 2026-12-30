@@ -1,6 +1,6 @@
 package cn.syrena.system.controller;
 
-import cn.syrena.system.domain.dto.LoginDTO;
+import cn.syrena.system.domain.sysuser.dto.LoginDTO;
 import org.junit.Test;
 
 public class SysUserControllerTest {

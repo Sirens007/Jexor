@@ -1,4 +1,4 @@
-package cn.syrena.system.service.impl;
+package cn.syrena.system.service.sysuser.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
@@ -10,10 +10,10 @@ import cn.syrena.common.core.enums.ResultCode;
 import cn.syrena.common.core.enums.UserIdentity;
 import cn.syrena.common.security.exception.ServiceExpcetion;
 import cn.syrena.common.security.service.TokenService;
-import cn.syrena.system.domain.SysUser;
-import cn.syrena.system.domain.dto.SysUserSaveDTO;
-import cn.syrena.system.mapper.SysUserMapper;
-import cn.syrena.system.service.ISysUserService;
+import cn.syrena.system.domain.sysuser.SysUser;
+import cn.syrena.system.domain.sysuser.dto.SysUserSaveDTO;
+import cn.syrena.system.mapper.sysuser.SysUserMapper;
+import cn.syrena.system.service.sysuser.ISysUserService;
 import cn.syrena.system.utils.BCryptUtils;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import org.springframework.beans.factory.annotation.Autowired;

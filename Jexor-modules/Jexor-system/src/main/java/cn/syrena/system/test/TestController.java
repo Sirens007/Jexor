@@ -1,7 +1,7 @@
 package cn.syrena.system.test;
 
 import cn.syrena.common.redis.service.RedisService;
-import cn.syrena.system.domain.SysUser;
+import cn.syrena.system.domain.sysuser.SysUser;
 import cn.syrena.system.test.domain.ValidationDTO;
 import cn.syrena.system.test.service.ITestService;
 import lombok.extern.slf4j.Slf4j;
